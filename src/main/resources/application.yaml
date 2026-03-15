@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: user
+  datasource:
+    url: jdbc:postgresql://localhost:5432/x_user
+    username:  #TODO: Take from secret
+    password:  #TODO: Take from secret
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+  
+  flyway:
+    enabled: true
+    locations:
+    - classpath:db/migration
+    baseline-on-migrate: true
+    validate-on-migrate: true
+    clean-disabled: true
+
+server:
+  port: 8081
+
+# TODO: Investigate pool size
+# spring:
+#   datasource:
+#     hikari:
+#       maximum-pool-size: 10
+
