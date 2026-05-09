@@ -1,5 +1,8 @@
 package com.x.user.service;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.springframework.stereotype.Service;
 
 import com.x.user.dto.UserInfoDto;
@@ -30,5 +33,10 @@ public class UserInfoService {
 
         UserInfo savedEntity = this.repository.save(entity);
         return this.mapper.entityToDto(savedEntity);
+    }
+
+    public List<UserInfoDto> listUser() {
+        List<UserInfo> userInfos = this.repository.findAll();
+        return this.mapper.entityListToDtoList(userInfos);
     }
 }

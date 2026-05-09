@@ -17,5 +17,6 @@ public class UserAddressDto {
     private String countryState;
     private String country;
     private UserInfoDto userInfo;
-
+    private CountryCodeDto countryCode;
+    
 }

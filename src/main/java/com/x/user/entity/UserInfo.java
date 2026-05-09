@@ -55,6 +55,6 @@ public class UserInfo {
     @Setter
     private List<UserAddress> userAddresses;
     
-    //private Country country;
+    
 
 }

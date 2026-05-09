@@ -13,7 +13,7 @@ import com.x.user.entity.UserInfo;
 import com.x.user.utility.UtilityFunction;
 
 @Component
-public class UserInfoMapper extends AbstractMapper<UserInfo,UserInfoDto> {
+public class UserInfoMapper extends AbstractMapper<UserInfo, UserInfoDto> {
 
     public UserInfoMapper(ModelMapper modelMapper,
             @Qualifier("configuredModelMapper") ModelMapper configuredModelMapper) {
@@ -34,8 +34,10 @@ public class UserInfoMapper extends AbstractMapper<UserInfo,UserInfoDto> {
     @Override
     public UserInfoDto entityToDto(UserInfo entity) {
         UserInfoDto dto = this.configuredModelMapper.map(entity, UserInfoDto.class);
-       
-        var addressList = UtilityFunction.getStream(entity.getUserAddresses()).map(userAddress -> this.configuredModelMapper.map(userAddress, UserAddressDto.class)).collect(Collectors.toList());
+
+        var addressList = UtilityFunction.getStream(entity.getUserAddresses())
+                .map(userAddress -> this.configuredModelMapper.map(userAddress, UserAddressDto.class))
+                .collect(Collectors.toList());
         dto.setUserAddresses(addressList);
 
         return dto;
